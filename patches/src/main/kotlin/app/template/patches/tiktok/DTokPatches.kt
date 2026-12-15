@@ -1,0 +1,75 @@
+﻿package app.template.patches.tiktok
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.string
+
+private const val TIKTOK_PACKAGE = "com.zhiliaoapp.musically"
+
+internal object FeedAdCheckFingerprint : Fingerprint(
+    returnType = "Z",
+    filters = listOf(
+        string("is_ads")
+    )
+)
+
+internal object DisableDownloadFingerprint : Fingerprint(
+    returnType = "Z",
+    filters = listOf(
+        string("disable_download")
+    )
+)
+
+internal object WatermarkFlagFingerprint : Fingerprint(
+    returnType = "Z",
+    filters = listOf(
+        string("need_watermark")
+    )
+)
+
+@Suppress("unused")
+val hideFeedAdsPatch = patch(
+    name = "DTok Hide Feed Ads",
+    description = "Ẩn quảng cáo trong luồng feed TikTok.",
+    default = true
+) {
+    compatibleWith(TIKTOK_PACKAGE)
+
+    execute {
+        FeedAdCheckFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+    }
+}
+
+@Suppress("unused")
+val downloadVideoNoWatermarkPatch = patch(
+    name = "DTok Download Video No Watermark",
+    description = "Mở khóa tải video và tắt gắn watermark khi lưu.",
+    default = true
+) {
+    compatibleWith(TIKTOK_PACKAGE)
+
+    execute {
+        DisableDownloadFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+
+        WatermarkFlagFingerprint.method.addInstructions(
+            0,
+            """
+                const/4 v0, 0x0
+                return v0
+            """
+        )
+    }
+}
