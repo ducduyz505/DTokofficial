@@ -2,10 +2,21 @@
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 
-private const val TIKTOK_PACKAGE = "com.zhiliaoapp.musically"
+private val TIKTOK_COMPATIBILITY = Compatibility(
+    name = "TikTok",
+    packageName = "com.zhiliaoapp.musically",
+    apkFileType = ApkFileType.APK,
+    appIconColor = 0x000000,
+    targets = listOf(
+        AppTarget(version = null, isExperimental = true)
+    )
+)
 
 internal object FeedAdCheckFingerprint : Fingerprint(
     returnType = "Z",
@@ -34,7 +45,7 @@ val hideFeedAdsPatch = patch(
     description = "Ẩn quảng cáo trong luồng feed TikTok.",
     default = true
 ) {
-    compatibleWith(TIKTOK_PACKAGE)
+    compatibleWith(TIKTOK_COMPATIBILITY)
 
     execute {
         FeedAdCheckFingerprint.method.addInstructions(
@@ -53,7 +64,7 @@ val downloadVideoNoWatermarkPatch = patch(
     description = "Mở khóa tải video và tắt gắn watermark khi lưu.",
     default = true
 ) {
-    compatibleWith(TIKTOK_PACKAGE)
+    compatibleWith(TIKTOK_COMPATIBILITY)
 
     execute {
         DisableDownloadFingerprint.method.addInstructions(
