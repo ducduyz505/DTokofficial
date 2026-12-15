@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/ducduyz505/DTokofficial/compare/v1.0.0...v1.0.1) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** relax download and watermark fingerprints for 48.1.3 ([391fc39](https://github.com/ducduyz505/DTokofficial/commit/391fc39e6810849113ecdbff369d57684d71a7df))
+
 ## 1.0.0 (2026-12-15)
 
 ### ✨ New Features
