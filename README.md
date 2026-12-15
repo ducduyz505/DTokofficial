@@ -1,18 +1,18 @@
-# 👋🧩 Morphe Patches template
+﻿# 👋🧩 DTokofficial Morphe Patches
 
-Template repository for Morphe Patches.
+Bộ patch tùy biến dành cho TikTok thuộc dự án **DTokofficial** của `ducduyz505`, xây dựng dựa trên nền tảng Morphe Patches.
 
 ## ❓ About
 
-Patches for apps I like.
+Các patch tinh chỉnh phục vụ nhu cầu sử dụng cá nhân trên TikTok, tập trung vào ẩn quảng cáo trong luồng feed và hỗ trợ tải/lưu nội dung tiện lợi hơn.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+> Lưu ý: Các patch đang trong giai đoạn thử nghiệm và đối chiếu theo từng phiên bản ứng dụng thực tế nên có thể thay đổi hoặc cập nhật theo từng bản phát hành.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Nhấn nút bên dưới hoặc thêm thủ công địa chỉ kho này vào Morphe Manager: https://github.com/ducduyz505/DTokofficial
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=ducduyz505/DTokofficial">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -44,7 +44,7 @@ To start using this template, follow these steps:
 5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
 6. Choose a name for your patches project. Keep in mind you must use a name that does not 
    imply authorship by the Morphe open source project. If unsure, then simply name these
-   patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
+   patches after yourself ("DTokofficial Morphe patches"). See the [NOTICE](NOTICE) for details. 
 7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
    Morphe Manager instead of your GitHub profile avatar.
 8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
@@ -147,4 +147,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+DTokofficial Patches are licensed under the [GNU General Public License v3.0](LICENSE)

@@ -1,4 +1,4 @@
-import com.android.tools.r8.CompilationMode
+﻿import com.android.tools.r8.CompilationMode
 import com.android.tools.r8.D8
 import com.android.tools.r8.D8Command
 import com.android.tools.r8.OutputMode
