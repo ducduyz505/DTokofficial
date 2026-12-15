@@ -14,6 +14,7 @@ private val TIKTOK_COMPATIBILITY = Compatibility(
     apkFileType = ApkFileType.APK,
     appIconColor = 0x000000,
     targets = listOf(
+        AppTarget(version = "48.1.3", isExperimental = true),
         AppTarget(version = null, isExperimental = true)
     )
 )
@@ -26,14 +27,12 @@ internal object FeedAdCheckFingerprint : Fingerprint(
 )
 
 internal object DisableDownloadFingerprint : Fingerprint(
-    returnType = "Z",
     filters = listOf(
         string("disable_download")
     )
 )
 
 internal object WatermarkFlagFingerprint : Fingerprint(
-    returnType = "Z",
     filters = listOf(
         string("need_watermark")
     )
@@ -48,7 +47,7 @@ val hideFeedAdsPatch = patch(
     compatibleWith(TIKTOK_COMPATIBILITY)
 
     execute {
-        FeedAdCheckFingerprint.method.addInstructions(
+        FeedAdCheckFingerprint.methodOrNull?.addInstructions(
             0,
             """
                 const/4 v0, 0x0
@@ -67,20 +66,28 @@ val downloadVideoNoWatermarkPatch = patch(
     compatibleWith(TIKTOK_COMPATIBILITY)
 
     execute {
-        DisableDownloadFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """
-        )
+        DisableDownloadFingerprint.methodOrNull?.let { method ->
+            if (method.returnType == "Z") {
+                method.addInstructions(
+                    0,
+                    """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+        }
 
-        WatermarkFlagFingerprint.method.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """
-        )
+        WatermarkFlagFingerprint.methodOrNull?.let { method ->
+            if (method.returnType == "Z") {
+                method.addInstructions(
+                    0,
+                    """
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
+            }
+        }
     }
 }
